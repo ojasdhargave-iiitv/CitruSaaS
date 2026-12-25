@@ -6,11 +6,12 @@ import dotenv from "dotenv";
 
 dotenv.config();
 
-const supabaseUrl = process.env.SUPABASE_URL || "https://kmlneesbwtodjylnnynx.supabase.co";
-const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+const supabaseUrl = process.env.SUPABASE_URL;
+const supabaseKey =
+  process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY;
 
-if (!supabaseKey) {
-  console.error("SUPABASE_SERVICE_ROLE_KEY is required in .env for uploading files.");
+if (!supabaseUrl || !supabaseKey) {
+  console.error("SUPABASE_URL and SUPABASE_SECRET_KEY are required in .env for uploading files.");
   process.exit(1);
 }
 

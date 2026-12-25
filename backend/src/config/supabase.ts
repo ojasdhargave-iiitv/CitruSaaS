@@ -3,11 +3,20 @@ import dotenv from "dotenv";
 
 dotenv.config();
 
-const supabaseUrl = process.env.SUPABASE_URL || "https://kmlneesbwtodjylnnynx.supabase.co";
-const supabaseAnonKey = process.env.SUPABASE_SERVICE_ROLE_KEY || "YOUR_SERVICE_ROLE_KEY";
+const supabaseUrl = process.env.SUPABASE_URL;
+const supabaseSecretKey =
+    process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY;
 
-if (!process.env.SUPABASE_SERVICE_ROLE_KEY) {
-    console.warn("WARNING: SUPABASE_SERVICE_ROLE_KEY is not defined in .env. Storage operations might fail.");
+if (!supabaseUrl || !supabaseSecretKey) {
+    console.warn(
+        "WARNING: SUPABASE_URL and SUPABASE_SECRET_KEY are not defined in .env. " +
+            "Storage operations will fail until they are set."
+    );
 }
 
-export const supabase = createClient(supabaseUrl, supabaseAnonKey);
+// Placeholder keeps the server booting (e.g. /health) before env is filled in;
+// real storage calls fail until SUPABASE_URL/SUPABASE_SECRET_KEY are set.
+export const supabase = createClient(
+    supabaseUrl || "https://placeholder.supabase.co",
+    supabaseSecretKey || "placeholder-secret-key"
+);

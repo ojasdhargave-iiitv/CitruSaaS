@@ -39,7 +39,7 @@ Welcome to **CitruSaaS**, a dynamic web application designed to help developers 
 
 1. **Clone the repository** (if applicable):
    ```bash
-   git clone https://github.com/ojasdhargave-iiitv/CitruSaaS.git
+   git clone https://github.com/mohitshekhawat123/CitruSaaS.git
    cd CitruSaaS
    ```
 
@@ -56,7 +56,7 @@ Welcome to **CitruSaaS**, a dynamic web application designed to help developers 
    ```
 
 4. **Environment Variables**:
-   Set up your `.env` files in both `backend` and `frontend` directories based on the required keys for Prisma, Supabase, and JWT tokens.
+   Copy `backend/.env.example` to `backend/.env` and `frontend/.env.example` to `frontend/.env`, then fill in your own values (database, Supabase, JWT secret, GitHub OAuth and Dodo Payments keys). Never commit the real `.env` files.
 
 5. **Run Database Migrations**:
    ```bash
@@ -80,9 +80,28 @@ Welcome to **CitruSaaS**, a dynamic web application designed to help developers 
 
 3. Navigate to `http://localhost:5173` in your browser.
 
+## 🖥️ Integrated Terminal
+
+The IDE has a built-in terminal (the **Terminal** tab in the top bar). It opens a real shell (PowerShell on Windows, your `$SHELL`/bash elsewhere) in a workspace folder materialized from the project's files, streamed over a WebSocket at `/ws/terminal` on the same port as the API.
+
+How it behaves:
+
+- Project files are written to `backend/workspaces/<projectId>/` when the terminal opens. Changed and new text files sync back to the database when the terminal closes (files over 256 KB, binary files, `node_modules/` and `.git/` are skipped; deletions in the terminal are **not** synced — delete files from the file explorer).
+- You must be logged in, and the terminal only opens for projects you own.
+- Backend secrets (`DATABASE_URL`, `SUPABASE_SECRET_KEY`, `jwt_secret`, `CLIENT_SECRET`, `GEMINI_API_KEY`, …) are **not** passed to the shell environment.
+- Sessions are limited (max 3 per user, 1 per project), time out after 15 minutes idle, and are killed on disconnect.
+
+Enabling/disabling (`backend/.env`):
+
+- Local development: enabled by default, nothing to configure.
+- `ENABLE_TERMINAL=false` always disables it.
+- In production (`NODE_ENV=production`) it is disabled unless you explicitly set `ENABLE_TERMINAL=true`.
+
+> ⚠️ **Security:** the terminal is a real shell on the host machine. It is intended for local development. Do **not** enable it on a public deployment until each session runs inside a sandbox (for example a Docker container per session with CPU/memory/time limits and no access to host files or secrets).
+
 ## 🤝 Contributing
 
-Contributions are welcome! Please read our [Code of Conduct](./CODE_OF_CONDUCT.md) first, and refer to our [Security Policy](./SECURITY.md) if you are reporting vulnerabilities.
+Contributions are welcome! Please read our [Code of Conduct](./code_of_conduct.md) first, and refer to our [Security Policy](./security.md) if you are reporting vulnerabilities.
 
 ## 📄 License
 

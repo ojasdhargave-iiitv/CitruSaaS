@@ -1,6 +1,6 @@
 import { type Request, type Response } from "express";
 import path from "path";
-import archiver from "archiver";
+import { ZipArchive } from "archiver";
 import { prisma } from "../config/prisma.js";
 import { FileType } from "../generated/prisma/enums.js";
 import * as templateService from "../services/templateService.js";
@@ -320,7 +320,7 @@ export const downloadProjectZip = async (req: Request, res: Response) => {
         res.setHeader('Content-Type', 'application/zip');
         res.setHeader('Content-Disposition', `attachment; filename="${project.name || 'project'}.zip"`);
 
-        const archive = archiver('zip', {
+        const archive = new ZipArchive({
             zlib: { level: 9 }
         });
 

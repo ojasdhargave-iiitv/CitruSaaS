@@ -1,0 +1,95 @@
+@import '../../style.css';
+
+.terminal-panel {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+    background-color: #0f1012;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.terminal-panel-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 10px;
+    font-size: 12px;
+    color: var(--text-secondary, #a1a1aa);
+    background-color: rgba(255, 255, 255, 0.03);
+    user-select: none;
+}
+
+.terminal-panel-title {
+    font-weight: 600;
+    color: var(--text-primary, #fafafa);
+}
+
+.terminal-panel-status {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.terminal-status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #71717a;
+    flex-shrink: 0;
+}
+
+.terminal-status-connecting {
+    background-color: #eab308;
+}
+
+.terminal-status-connected {
+    background-color: #22c55e;
+}
+
+.terminal-status-disconnected {
+    background-color: #71717a;
+}
+
+.terminal-status-error {
+    background-color: #ef4444;
+}
+
+.terminal-panel-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.terminal-panel-btn {
+    padding: 2px 8px;
+    font-size: 12px;
+    color: var(--text-secondary, #a1a1aa);
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.terminal-panel-btn:hover {
+    color: var(--text-primary, #fafafa);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.terminal-panel-body {
+    flex: 1;
+    min-height: 0;
+    padding: 4px 6px;
+    overflow: hidden;
+}
+
+.terminal-resize-handle {
+    height: 5px;
+    cursor: ns-resize;
+    background-color: transparent;
+    flex-shrink: 0;
+}
+
+.terminal-resize-handle:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+}

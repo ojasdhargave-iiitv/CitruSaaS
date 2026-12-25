@@ -1,5 +1,9 @@
-node_modules
+node_modules/
 .env
-dist
-backend/templates
-src/templates
+.env.*
+!.env.example
+dist/
+output/
+src/generated/
+supabase/.temp/
+workspaces/

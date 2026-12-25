@@ -1,4 +1,9 @@
-import express, { type Application } from "express";
+import express, {
+  type Application,
+  type NextFunction,
+  type Request,
+  type Response,
+} from "express";
 import cors from "cors";
 import generateRoutes from "./routes/generator_route.js";
 import fileRoutes from "./routes/fileRoutes.js";
@@ -34,11 +39,29 @@ app.get("/", (req, res) => {
   `);
 });
 
+app.get("/health", (req: Request, res: Response) => {
+  res.json({
+    status: "ok",
+    uptime: process.uptime(),
+    timestamp: new Date().toISOString(),
+  });
+});
+
 app.use("/api", generateRoutes);
 app.use("/api", fileRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api", projectRoutes);
 app.use("/api/dodo", dodoRoutes);
 app.use("/auth", oauthRoutes);
+
+app.use((req: Request, res: Response) => {
+  res.status(404).json({ error: "Route not found" });
+});
+
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+app.use((err: Error, req: Request, res: Response, next: NextFunction) => {
+  console.error(err);
+  res.status(500).json({ error: "Internal server error" });
+});
 
 export default app;
